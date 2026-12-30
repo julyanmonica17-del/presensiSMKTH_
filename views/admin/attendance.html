@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Presensi - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/attendance.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SMK TUNAS HARAPAN</h2>
+        <p class="sidebar-subtitle">Sistem Presensi Siswa</p>
+
+        <nav>
+            <a href="/admin/dashboard.html">Dashboard</a>
+            <a href="/admin/students.html">Data Siswa</a>
+            <a href="/admin/classes.html">Data Kelas</a>
+            <a href="/admin/users.html">Manajemen Akun</a>
+            <a href="/admin/attendance.html" class="active">Data Presensi</a>
+        </nav>
+
+        <button id="logoutButton">Logout</button>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Manajemen Data Presensi</h1>
+                <p>Kelola dan pantau kehadiran siswa SMK Tunas Harapan</p>
+            </div>
+        </header>
+
+        <!-- FORM INPUT PRESENSI -->
+        <section class="content-card">
+            <h2>Input Presensi Siswa</h2>
+
+            <div class="filter-container">
+
+                <div class="form-group">
+                    <label for="tanggalInput">Tanggal Presensi</label>
+                    <input type="date" id="tanggalInput" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kelasInput">Pilih Kelas</label>
+                    <select id="kelasInput" required>
+                        <option value="">Pilih Kelas</option>
+                    </select>
+                </div>
+
+                <button type="button" id="loadStudentsButton">
+                    Tampilkan Siswa
+                </button>
+
+            </div>
+
+            <div id="inputMessage"></div>
+
+            <div class="table-wrapper attendance-input-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Status Kehadiran</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inputAttendanceTable">
+                        <tr>
+                            <td colspan="5">
+                                Pilih tanggal dan kelas terlebih dahulu.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" id="saveAttendanceButton" disabled>
+                Simpan Presensi
+            </button>
+        </section>
+
+        <!-- FILTER DATA PRESENSI -->
+        <section class="content-card">
+            <h2>Filter Data Presensi</h2>
+
+            <div class="filter-container">
+
+                <div class="form-group">
+                    <label for="tanggal">Tanggal</label>
+                    <input type="date" id="tanggal">
+                </div>
+
+                <div class="form-group">
+                    <label for="filterKelas">Kelas</label>
+                    <select id="filterKelas">
+                        <option value="">Semua Kelas</option>
+                    </select>
+                </div>
+
+                <button type="button" id="filterButton">
+                    Tampilkan Data
+                </button>
+
+            </div>
+        </section>
+
+        <!-- TABEL RIWAYAT PRESENSI -->
+        <section class="content-card">
+            <h2>Daftar Presensi Siswa</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Kelas</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                            <th>Dicatat Oleh</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable">
+                        <tr>
+                            <td colspan="8">Memuat data presensi...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/attendance.js"></script>
+
+</body>
+</html>

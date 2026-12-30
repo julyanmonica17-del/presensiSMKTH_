@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Presensi SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SMK TUNAS HARAPAN</h2>
+                <p>Sistem Presensi</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/admin/dashboard.html" class="active">Dashboard</a>
+                <a href="/admin/students.html">Data Siswa</a>
+                 <a href="/admin/classes.html">Data Kelas</a>
+                <a href="/admin/users.html">Manajemen Akun</a>
+                <a href="/admin/attendance.html">Data Presensi</a>
+                <a href="/admin/attendance-report.html">Rekap Presensi</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard Admin</h1>
+                    <p>Selamat datang di Sistem Informasi Presensi Siswa</p>
+                </div>
+
+                <div class="admin-info">
+                    <span id="adminName">Admin</span>
+                    <small>Administrator</small>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Selamat Datang, Admin!</h2>
+                <p>Kelola data siswa, kelas, akun pengguna, dan presensi sekolah melalui halaman ini.</p>
+            </section>
+
+            <section class="summary-section">
+                <h2>Ringkasan Data</h2>
+
+                <div class="summary-cards">
+
+                    <div class="summary-card">
+                        <p>Total Siswa</p>
+                        <h3 id="totalSiswa">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Total Kelas</p>
+                        <h3 id="totalKelas">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Total Pengguna</p>
+                        <h3 id="totalPengguna">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Total Presensi</p>
+                        <h3 id="totalPresensi">0</h3>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

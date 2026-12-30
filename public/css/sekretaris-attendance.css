@@ -1,0 +1,129 @@
+
+.attendance-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.attendance-card h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
+    color: #173b57;
+}
+
+.filter-container {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input:read-only {
+    background: #f0f2f5;
+}
+
+.attendance-card button {
+    padding: 11px 17px;
+    background: #245879;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.attendance-card button:hover {
+    background: #173b57;
+}
+
+.attendance-card button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    padding: 13px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+    font-size: 14px;
+}
+
+.table-wrapper th {
+    background: #edf2f6;
+    color: #173b57;
+}
+
+.table-wrapper select,
+.table-wrapper input {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#inputMessage {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .attendance-card {
+        padding: 17px;
+    }
+
+    .filter-container {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}
+
+.edit-attendance-button {
+    background: #e5a12a !important;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-attendance-button:hover {
+    background: #c88716 !important;
+}
+

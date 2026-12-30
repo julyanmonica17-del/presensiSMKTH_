@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guru Piket - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/guru-piket.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>SMK TUNAS HARAPAN</h2>
+            <p>Guru Piket</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                Dashboard
+            </a>
+
+            <a href="#history" class="nav-link" data-section="history">
+                Data Presensi
+            </a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Guru Piket</h1>
+                <p>Selamat datang, <strong id="userName">Guru Piket</strong></p>
+            </div>
+
+            <span id="todayLabel"></span>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page-section">
+            <div class="section-heading">
+                <h2>Ringkasan Presensi Sekolah</h2>
+                <p>Informasi kehadiran siswa hari ini.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Siswa Aktif</span>
+                    <h2 id="totalSiswa">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Kelas</span>
+                    <h2 id="totalKelas">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Sudah Dipresensi</span>
+                    <h2 id="totalPresensi">0</h2>
+                </div>
+
+                <div class="stat-card hadir">
+                    <span>Hadir</span>
+                    <h2 id="totalHadir">0</h2>
+                </div>
+
+                <div class="stat-card sakit">
+                    <span>Sakit</span>
+                    <h2 id="totalSakit">0</h2>
+                </div>
+
+                <div class="stat-card izin">
+                    <span>Izin</span>
+                    <h2 id="totalIzin">0</h2>
+                </div>
+
+                <div class="stat-card alpa">
+                    <span>Alpa</span>
+                    <h2 id="totalAlpa">0</h2>
+                </div>
+
+            </div>
+
+            <div class="information-panel">
+                <h3>Informasi</h3>
+                <p>
+                    Guru Piket memiliki akses untuk melihat dan memantau
+                    data presensi seluruh kelas. Penginputan dan perubahan
+                    data presensi dilakukan oleh pihak yang memiliki
+                    kewenangan.
+                </p>
+            </div>
+        </section>
+
+        <!-- DATA PRESENSI -->
+
+        <section id="history" class="page-section hidden">
+
+            <div class="section-heading">
+                <h2>Data Presensi Seluruh Kelas</h2>
+                <p>Guru Piket dapat melihat dan memantau riwayat presensi siswa.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="filter-grid">
+
+                    <div>
+                        <label for="tanggalFilter">Filter Tanggal</label>
+                        <input type="date" id="tanggalFilter">
+                    </div>
+
+                    <div>
+                        <label for="kelasFilter">Filter Kelas</label>
+                        <select id="kelasFilter">
+                            <option value="">Semua Kelas</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button id="filterButton">
+                            Tampilkan
+                        </button>
+
+                        <button id="resetFilterButton" class="secondary">
+                            Reset
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Kelas</th>
+                                <th>NIS</th>
+                                <th>Nama Siswa</th>
+                                <th>Status</th>
+                                <th>Keterangan</th>
+                                <th>Dicatat Oleh</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendanceTable">
+                            <tr>
+                                <td colspan="8">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/guru-piket.js"></script>
+</body>
+</html>

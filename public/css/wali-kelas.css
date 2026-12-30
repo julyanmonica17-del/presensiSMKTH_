@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #263247;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #172b4d;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    margin-bottom: 35px;
+}
+
+.sidebar-header h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.sidebar-header p {
+    font-size: 13px;
+    color: #c4d1e5;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    background: #4169a8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.profile h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile p {
+    font-size: 12px;
+    color: #c4d1e5;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    color: #dce5f2;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #345582;
+    color: white;
+}
+
+.logout-button {
+    margin-top: auto;
+    padding: 12px;
+    background: #c94c4c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #a93636;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.welcome-card,
+.info-card,
+.content-card,
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.welcome-card {
+    padding: 25px;
+    margin-bottom: 30px;
+    border-left: 5px solid #4169a8;
+}
+
+.welcome-card h2 {
+    margin-bottom: 10px;
+}
+
+.welcome-card p,
+.info-card p,
+.content-card > p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #263f67;
+}
+
+.info-card,
+.content-card {
+    padding: 25px;
+}
+
+.info-card h3 {
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    margin-bottom: 8px;
+}
+
+.content-card > h2 {
+    margin-bottom: 8px;
+}
+
+.content-card > p {
+    margin-bottom: 22px;
+}
+
+.filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filter-container div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-container label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filter-container input {
+    padding: 10px;
+    border: 1px solid #d5dce8;
+    border-radius: 7px;
+}
+
+.filter-container button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #345b91;
+    color: white;
+    cursor: pointer;
+}
+
+.filter-container .reset-button {
+    background: #718096;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e8edf4;
+    font-size: 13px;
+}
+
+th {
+    background: #edf2f8;
+    color: #263f67;
+}
+
+td {
+    color: #4a5568;
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .logout-button {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Presensi - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/attendance-report.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SMK TUNAS HARAPAN</h2>
+        <p class="sidebar-subtitle">Sistem Presensi Siswa</p>
+
+        <nav>
+            <a href="/admin/dashboard.html">Dashboard</a>
+            <a href="/admin/students.html">Data Siswa</a>
+            <a href="/admin/classes.html">Data Kelas</a>
+            <a href="/admin/users.html">Manajemen Akun</a>
+            <a href="/admin/attendance.html">Data Presensi</a>
+            <a href="/admin/attendance-report.html" class="active">Rekap Presensi</a>
+        </nav>
+
+        <button id="logoutButton">Logout</button>
+    </div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Rekap Presensi Siswa</h1>
+                <p>Ringkasan kehadiran siswa SMK Tunas Harapan</p>
+            </div>
+        </header>
+
+        <!-- FILTER -->
+        <section class="content-card">
+            <h2>Filter Rekap Presensi</h2>
+
+            <div class="filter-container">
+                <div class="form-group">
+                    <label for="tanggalMulai">Tanggal Mulai</label>
+                    <input type="date" id="tanggalMulai">
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggalSelesai">Tanggal Selesai</label>
+                    <input type="date" id="tanggalSelesai">
+                </div>
+
+                <div class="form-group">
+                    <label for="kelas">Kelas</label>
+                    <select id="kelas">
+                        <option value="">Semua Kelas</option>
+                    </select>
+                </div>
+
+                <button type="button" id="filterButton">
+                    Tampilkan Rekap
+                </button>
+
+                <button type="button" id="printButton">
+                    Cetak Laporan
+                </button>
+            </div>
+        </section>
+
+        <!-- KARTU STATISTIK -->
+        <section class="summary-grid">
+
+            <div class="summary-card hadir">
+                <h3>Hadir</h3>
+                <p id="totalHadir">0</p>
+            </div>
+
+            <div class="summary-card sakit">
+                <h3>Sakit</h3>
+                <p id="totalSakit">0</p>
+            </div>
+
+            <div class="summary-card izin">
+                <h3>Izin</h3>
+                <p id="totalIzin">0</p>
+            </div>
+
+            <div class="summary-card alpa">
+                <h3>Alpa</h3>
+                <p id="totalAlpa">0</p>
+            </div>
+
+        </section>
+
+        <!-- PERSENTASE -->
+        <section class="content-card">
+            <h2>Persentase Kehadiran</h2>
+
+            <div class="percentage-container">
+                <p id="attendancePercentage">0%</p>
+                <p id="attendanceDescription">
+                    Persentase kehadiran siswa
+                </p>
+            </div>
+        </section>
+
+        <!-- REKAP PER KELAS -->
+        <section class="content-card">
+            <h2>Rekap Presensi Berdasarkan Kelas</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kelas</th>
+                            <th>Hadir</th>
+                            <th>Sakit</th>
+                            <th>Izin</th>
+                            <th>Alpa</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable">
+                        <tr>
+                            <td colspan="7">Memuat rekap presensi...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/attendance-report.js"></script>
+
+</body>
+</html>

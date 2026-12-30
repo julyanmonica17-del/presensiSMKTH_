@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kepala Sekolah - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/kepala-sekolah.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>SMK TUNAS HARAPAN</h2>
+            <p>Kepala Sekolah</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                Dashboard
+            </a>
+
+            <a href="#report" class="nav-link" data-section="report">
+                Rekap Presensi
+            </a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Kepala Sekolah</h1>
+                <p>
+                    Selamat datang,
+                    <strong id="userName">Kepala Sekolah</strong>
+                </p>
+            </div>
+
+            <span id="todayLabel"></span>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page-section">
+
+            <div class="section-heading">
+                <h2>Ringkasan Presensi Sekolah</h2>
+                <p>Informasi keseluruhan kehadiran siswa hari ini.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Siswa Aktif</span>
+                    <h2 id="totalSiswa">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Kelas</span>
+                    <h2 id="totalKelas">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Sudah Dipresensi</span>
+                    <h2 id="totalPresensi">0</h2>
+                </div>
+
+                <div class="stat-card hadir">
+                    <span>Hadir</span>
+                    <h2 id="totalHadir">0</h2>
+                </div>
+
+                <div class="stat-card sakit">
+                    <span>Sakit</span>
+                    <h2 id="totalSakit">0</h2>
+                </div>
+
+                <div class="stat-card izin">
+                    <span>Izin</span>
+                    <h2 id="totalIzin">0</h2>
+                </div>
+
+                <div class="stat-card alpa">
+                    <span>Alpa</span>
+                    <h2 id="totalAlpa">0</h2>
+                </div>
+
+            </div>
+
+            <div class="information-panel">
+                <h3>Informasi</h3>
+                <p>
+                    Kepala Sekolah memiliki akses untuk melihat dan memantau
+                    rekap presensi seluruh siswa dan kelas di SMK Tunas Harapan.
+                    Data presensi ditampilkan berdasarkan data yang telah
+                    dicatat oleh pengguna yang berwenang.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- REKAP PRESENSI -->
+
+        <section id="report" class="page-section hidden">
+
+            <div class="section-heading">
+                <h2>Rekap Presensi Seluruh Sekolah</h2>
+                <p>
+                    Lihat ringkasan kehadiran siswa berdasarkan periode
+                    dan kelas.
+                </p>
+            </div>
+
+            <div class="panel">
+
+                <div class="filter-grid">
+
+                    <div>
+                        <label for="tanggalMulai">Tanggal Mulai</label>
+                        <input type="date" id="tanggalMulai">
+                    </div>
+
+                    <div>
+                        <label for="tanggalSelesai">Tanggal Selesai</label>
+                        <input type="date" id="tanggalSelesai">
+                    </div>
+
+                    <div>
+                        <label for="kelasFilter">Pilih Kelas</label>
+                        <select id="kelasFilter">
+                            <option value="">Semua Kelas</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button id="filterButton">
+                            Tampilkan
+                        </button>
+
+                        <button id="resetFilterButton" class="secondary">
+                            Reset
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RINGKASAN -->
+
+            <div class="section-heading report-heading">
+                <h2>Ringkasan Kehadiran</h2>
+            </div>
+
+            <div class="stats-grid report-stats">
+
+                <div class="stat-card">
+                    <span>Total Presensi</span>
+                    <h2 id="reportTotal">0</h2>
+                </div>
+
+                <div class="stat-card hadir">
+                    <span>Hadir</span>
+                    <h2 id="reportHadir">0</h2>
+                </div>
+
+                <div class="stat-card sakit">
+                    <span>Sakit</span>
+                    <h2 id="reportSakit">0</h2>
+                </div>
+
+                <div class="stat-card izin">
+                    <span>Izin</span>
+                    <h2 id="reportIzin">0</h2>
+                </div>
+
+                <div class="stat-card alpa">
+                    <span>Alpa</span>
+                    <h2 id="reportAlpa">0</h2>
+                </div>
+
+                <div class="stat-card percentage">
+                    <span>Persentase Kehadiran</span>
+                    <h2 id="reportPersentase">0%</h2>
+                </div>
+
+            </div>
+
+            <!-- TABEL REKAP PER KELAS -->
+
+            <div class="section-heading report-heading">
+                <h2>Rincian Presensi Per Kelas</h2>
+            </div>
+
+            <div class="panel">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Kelas</th>
+                                <th>Hadir</th>
+                                <th>Sakit</th>
+                                <th>Izin</th>
+                                <th>Alpa</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTable">
+                            <tr>
+                                <td colspan="7">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/kepala-sekolah.js"></script>
+</body>
+</html>

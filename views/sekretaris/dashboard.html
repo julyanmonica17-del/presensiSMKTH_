@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sekretaris - Presensi SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/sekretaris.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>SMK TUNAS HARAPAN</h2>
+                <p>Sistem Presensi</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/sekretaris/dashboard.html" class="active">
+                    Dashboard
+                </a>
+
+                <a href="/sekretaris/attendance.html">
+                    Input Presensi
+                </a>
+
+                <a href="/sekretaris/attendance.html">
+                    Riwayat Presensi
+                </a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard Sekretaris Kelas</h1>
+                    <p>Sistem Informasi Presensi Siswa</p>
+                </div>
+
+                <div class="user-info">
+                    <span id="userName">Sekretaris</span>
+                    <small id="className">Kelas</small>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Selamat Datang, Sekretaris Kelas!</h2>
+                <p>
+                    Kelola dan catat kehadiran siswa sesuai dengan kelas
+                    yang menjadi tanggung jawabmu.
+                </p>
+            </section>
+
+            <section class="summary-section">
+                <h2>Ringkasan Presensi Hari Ini</h2>
+
+                <div class="summary-cards">
+
+                    <div class="summary-card">
+                        <p>Total Siswa</p>
+                        <h3 id="totalSiswa">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Hadir</p>
+                        <h3 id="totalHadir">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Sakit</p>
+                        <h3 id="totalSakit">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Izin</p>
+                        <h3 id="totalIzin">0</h3>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Alpa</p>
+                        <h3 id="totalAlpa">0</h3>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="quick-menu">
+                <h2>Menu Utama</h2>
+
+                <div class="menu-cards">
+
+                    <a href="/sekretaris/attendance.html" class="menu-card">
+                        <h3>Input Presensi</h3>
+                        <p>Catat kehadiran siswa kelasmu.</p>
+                    </a>
+
+                    <a href="/sekretaris/attendance.html" class="menu-card">
+                        <h3>Riwayat Presensi</h3>
+                        <p>Lihat catatan kehadiran siswa.</p>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/js/sekretaris.js"></script>
+</body>
+</html>

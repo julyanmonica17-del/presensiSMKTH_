@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Wali Kelas - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/wali-kelas.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>SMK Tunas Harapan</h2>
+            <p>Sistem Presensi</p>
+        </div>
+
+        <div class="profile">
+            <div class="profile-icon">WK</div>
+            <div>
+                <h3 id="namaWali">Wali Kelas</h3>
+                <p id="namaKelasSidebar">Memuat kelas...</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-link active" id="dashboardMenu">
+                Dashboard
+            </a>
+            <a href="#" class="nav-link" id="reportMenu">
+                Rekap Presensi
+            </a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Keluar</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard Wali Kelas</h1>
+                <p>Selamat datang di Sistem Presensi SMK Tunas Harapan</p>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection">
+
+            <div class="welcome-card">
+                <h2>Selamat Datang, <span id="namaWaliWelcome">Wali Kelas</span>!</h2>
+                <p>
+                    Berikut ringkasan presensi siswa kelas
+                    <strong id="namaKelas">-</strong>.
+                </p>
+            </div>
+
+            <h2 class="section-title">Ringkasan Presensi Hari Ini</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <p>Total Siswa Aktif</p>
+                    <h2 id="totalSiswa">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Hadir</p>
+                    <h2 id="totalHadir">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Sakit</p>
+                    <h2 id="totalSakit">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Izin</p>
+                    <h2 id="totalIzin">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Alpa</p>
+                    <h2 id="totalAlpa">0</h2>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Informasi</h3>
+                <p>
+                    Wali Kelas dapat melihat data dan rekap presensi
+                    siswa pada kelas yang menjadi tanggung jawabnya.
+                </p>
+                <p>
+                    Wali Kelas tidak memiliki akses untuk mengubah
+                    atau menghapus data presensi.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- REKAP PRESENSI -->
+        <section id="reportSection" style="display: none;">
+
+            <div class="content-card">
+                <h2>Rekap Presensi Siswa</h2>
+                <p id="reportClassName">Kelas: -</p>
+
+                <div class="filter-container">
+                    <div>
+                        <label for="tanggalMulai">Tanggal Mulai</label>
+                        <input type="date" id="tanggalMulai">
+                    </div>
+
+                    <div>
+                        <label for="tanggalSelesai">Tanggal Selesai</label>
+                        <input type="date" id="tanggalSelesai">
+                    </div>
+
+                    <button id="filterButton">Tampilkan</button>
+                    <button id="resetButton" class="reset-button">Reset</button>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <p>Total Presensi</p>
+                        <h2 id="rekapTotal">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Hadir</p>
+                        <h2 id="rekapHadir">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Sakit</p>
+                        <h2 id="rekapSakit">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Izin</p>
+                        <h2 id="rekapIzin">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Alpa</p>
+                        <h2 id="rekapAlpa">0</h2>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>NIS</th>
+                                <th>Nama Siswa</th>
+                                <th>Status</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <tr>
+                                <td colspan="6">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/wali-kelas.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #172b4d;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.sidebar-subtitle {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 35px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #2f4770;
+    color: white;
+}
+
+#logoutButton {
+    margin-top: auto;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #dc3545;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#logoutButton:hover {
+    background: #bd2130;
+}
+
+/* KONTEN UTAMA */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* CARD */
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.content-card h2 {
+    color: #172b4d;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* FILTER */
+.filter-container {
+    display: flex;
+    align-items: end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #356ac3;
+}
+
+#filterButton {
+    padding: 12px 20px;
+    background: #356ac3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#filterButton:hover {
+    background: #244f98;
+}
+
+/* TABEL */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #172b4d;
+    color: white;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+    }
+
+    #logoutButton {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+}
+
+/* FORM INPUT PRESENSI */
+.attendance-input-wrapper {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+#inputAttendanceTable select,
+#inputAttendanceTable input {
+    width: 100%;
+    min-width: 120px;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+#inputAttendanceTable select:focus,
+#inputAttendanceTable input:focus {
+    outline: none;
+    border-color: #356ac3;
+}
+
+#saveAttendanceButton {
+    padding: 12px 22px;
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+#saveAttendanceButton:hover {
+    background: #146c43;
+}
+
+#saveAttendanceButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#inputMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#inputAttendanceTable td {
+    vertical-align: middle;
+}

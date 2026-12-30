@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Akun - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/users.css">
+</head>
+<body>
+
+<div class="container">
+    <aside class="sidebar">
+        <h2>SMK TUNAS HARAPAN</h2>
+        <p>Sistem Presensi</p>
+
+        <nav>
+            <a href="/admin/dashboard.html">Dashboard</a>
+            <a href="/admin/users.html" class="active">Manajemen Akun</a>
+        </nav>
+
+        <button id="logoutButton">Logout</button>
+    </aside>
+
+    <main class="content">
+        <header>
+            <h1>Manajemen Akun</h1>
+            <p>Kelola akun pengguna sistem presensi sekolah.</p>
+        </header>
+
+        <section class="panel">
+            <h2>Tambah Akun Pengguna</h2>
+
+            <form id="userForm">
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama" required>
+
+                <label>Username</label>
+                <input type="text" id="username" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required minlength="8">
+
+                <label>Role Pengguna</label>
+                <select id="role" required>
+                    <option value="">Pilih Role</option>
+                    <option value="Sekretaris Kelas">Sekretaris Kelas</option>
+                    <option value="Guru Piket">Guru Piket</option>
+                    <option value="Wali Kelas">Wali Kelas</option>
+                    <option value="Kepala Sekolah">Kepala Sekolah</option>
+                </select>
+
+                <label>Kelas (khusus Sekretaris dan Wali Kelas)</label>
+                <select id="kelas">
+                    <option value="">Tidak ditentukan</option>
+                </select>
+
+                <button type="submit" id="saveButton">Buat Akun</button>
+                <p id="message"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Daftar Akun Pengguna</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Kelas</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTable">
+                        <tr>
+                            <td colspan="7">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/js/users.js"></script>
+</body>
+</html>

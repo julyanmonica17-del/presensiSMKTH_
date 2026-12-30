@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presensi Kelas - SMK Tunas Harapan</title>
+    <link rel="stylesheet" href="/css/sekretaris.css">
+    <link rel="stylesheet" href="/css/sekretaris-attendance.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>SMK TUNAS HARAPAN</h2>
+            <p>Sistem Presensi</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="/sekretaris/dashboard.html">Dashboard</a>
+            <a href="/sekretaris/attendance.html" class="active">Input & Riwayat Presensi</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Input dan Riwayat Presensi</h1>
+                <p>Kelola kehadiran siswa kelas kamu.</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userName">Sekretaris</span>
+                <small id="className">Kelas</small>
+            </div>
+        </header>
+
+        <section class="attendance-card">
+            <h2>Input Presensi Siswa</h2>
+
+            <div class="filter-container">
+                <div class="form-group">
+                    <label for="tanggalInput">Tanggal Presensi</label>
+                    <input type="date" id="tanggalInput" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <input type="text" id="kelasInput" readonly>
+                </div>
+
+                <button type="button" id="loadStudentsButton">
+                    Tampilkan Siswa
+                </button>
+            </div>
+
+            <p id="inputMessage"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inputAttendanceTable">
+                        <tr>
+                            <td colspan="5">Pilih tanggal terlebih dahulu.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" id="saveAttendanceButton" disabled>
+                Simpan Presensi
+            </button>
+        </section>
+
+        <section class="attendance-card">
+            <h2>Riwayat Presensi</h2>
+
+            <div class="filter-container">
+                <div class="form-group">
+                    <label for="tanggalFilter">Filter Tanggal</label>
+                    <input type="date" id="tanggalFilter">
+                </div>
+
+                <button type="button" id="filterButton">
+                    Tampilkan Data
+                </button>
+
+                <button type="button" id="resetFilterButton">
+                    Semua Riwayat
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>NIS</th>
+                            <th>Nama Siswa</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                            <th>Dicatat Oleh</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable">
+                        <tr>
+                            <td colspan="7">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="/js/sekretaris-attendance.js"></script>
+</body>
+</html>
